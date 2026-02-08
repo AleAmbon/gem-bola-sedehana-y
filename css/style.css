@@ -1,0 +1,130 @@
+:root {
+  --primary: #00f2ff;
+  --secondary: #ff00ea;
+  --bg-dark: #0a0b1e;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --text: #ffffff;
+  --glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(circle at center, #1a1b3a 0%, #0a0b1e 100%);
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+}
+
+/* UI Overlays */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-item {
+  background: var(--glass);
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hud-item span {
+  color: var(--primary);
+  text-shadow: 0 0 10px var(--primary);
+}
+
+/* Typography & Buttons */
+h1 {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.5));
+}
+
+.btn {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background: transparent;
+  border: 2px solid var(--primary);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 10px;
+}
+
+.btn:hover {
+  background: var(--primary);
+  box-shadow: 0 0 20px var(--primary);
+  transform: scale(1.1);
+  color: var(--bg-dark);
+}
+
+.score-text {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--secondary);
+}

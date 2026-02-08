@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dodge Ball Arena | Neon Edition</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animation.css" />
+
+    <link rel="icon" href="assets/images/logo.png" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="An intense neon dodge ball arena game. Dodge balls, survive, and get the high score!"
+    />
+  </head>
+  <body>
+    <div id="game-container">
+      <!-- HUD -->
+      <div id="hud">
+        <div class="hud-item pulse">Score: <span id="score-value">0</span></div>
+        <div class="hud-item" style="border-color: #ffaa00;">Lvl: <span id="level-value">1</span></div>
+        <div id="powerups-hud" class="hud-item hidden" style="border-color: var(--secondary)">
+          Active: <span id="active-powerup">-</span>
+        </div>
+        <div class="hud-item">
+          High Score: <span id="high-score-value">0</span>
+        </div>
+      </div>
+
+      <!-- Boss UI -->
+      <div id="boss-ui" class="hidden" style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 60%; z-index: 5;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; color: var(--secondary); text-transform: uppercase; letter-spacing: 2px;">
+            <span>Guardian of Neon</span>
+            <span id="boss-hp-percent">100%</span>
+        </div>
+        <div style="height: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--secondary); border-radius: 5px; overflow: hidden;">
+            <div id="boss-health-bar" style="height: 100%; width: 100%; background: linear-gradient(90deg, #ff0055, #ff00ea); transition: width 0.3s ease;"></div>
+        </div>
+      </div>
+
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Start Overlay -->
+      <div id="start-screen" class="overlay">
+        <h1 class="float">Dodge Ball Arena</h1>
+        <p style="margin-bottom: 20px; color: #aaa">
+          Move with <span style="color: var(--primary)">WASD</span> or
+          <span style="color: var(--primary)">ARROWS</span>
+        </p>
+        <div style="display: flex; gap: 10px;">
+          <button id="start-btn" class="btn">Enter Arena</button>
+          <button id="skin-btn" class="btn" style="border-color: var(--secondary)">
+            Skin: <span id="skin-name">Default</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="game-over-screen" class="overlay hidden">
+        <h1 style="color: var(--secondary)">Wipeout!</h1>
+        <div class="score-text">
+          Final Score: <span id="final-score">0</span>
+        </div>
+        <button id="restart-btn" class="btn">Respawn</button>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/game.js"></script>
+  </body>
+</html>
